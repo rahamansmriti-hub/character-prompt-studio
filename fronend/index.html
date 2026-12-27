@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f6fa">
+    <title>Character Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="campaign-switcher">
+                <span class="brand-mark" aria-hidden="true">FT</span>
+                <select id="campaignSelect" aria-label="Campaign">
+                    <option value="fairy-tail" selected>Fairy Tail</option>
+                    <option value="homebrew">Homebrew</option>
+                </select>
+            </div>
+
+            <nav class="nav-list" aria-label="Campaign navigation">
+                <p class="nav-section">Campaign</p>
+                <button class="nav-item" type="button" data-view="headlines" disabled>Headlines <span>Soon</span></button>
+                <button class="nav-item" type="button" data-view="timeline" disabled>Timeline</button>
+                <button class="nav-item" type="button" data-view="quests" disabled>Quests</button>
+                <button class="nav-item" type="button" data-view="sessions" disabled>Sessions</button>
+                <button class="nav-item" type="button" data-view="chat" disabled>Chat <span>Soon</span></button>
+                <button class="nav-item active" type="button" data-view="studio">Characters</button>
+                <button class="nav-item" type="button" data-view="map" disabled>Map <span>Soon</span></button>
+
+                <p class="nav-section">Settings</p>
+                <button class="nav-item" type="button" data-view="players" disabled>Players</button>
+                <button class="nav-item" type="button" data-view="prompts">Prompt Builder</button>
+                <button class="nav-item" type="button" data-view="billing" disabled>Billing</button>
+                <button class="nav-item" type="button" data-view="settings" disabled>Settings</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="avatar">SR</div>
+                <div>
+                    <strong>SR</strong>
+                    <span>Workspace</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="filter-tabs" role="tablist" aria-label="Character filters">
+                    <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+                    <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="character">Characters</button>
+                    <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="npc">NPCs</button>
+                    <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="graveyard">Graveyard</button>
+                </div>
+
+                <div class="topbar-actions">
+                    <label class="search-box">
+                        <span aria-hidden="true">&#9906;</span>
+                        <input id="searchInput" type="search" placeholder="Search" aria-label="Search characters">
+                    </label>
+                    <span id="characterCount" class="count-label">0</span>
+                    <button class="primary-button" id="newCharacterButton" type="button">
+                        Add Character <span aria-hidden="true">+</span>
+                    </button>
+                </div>
+            </header>
+
+            <section id="studioView" class="view active">
+                <div id="characterList" class="character-grid" aria-live="polite"></div>
+
+                <div id="emptyState" class="empty-state" hidden>
+                    <div class="empty-icon">&#9998;</div>
+                    <h2>No characters found</h2>
+                    <p>Add a character or adjust your filter/search.</p>
+                    <button class="primary-button" id="emptyNewButton" type="button">Add Character +</button>
+                </div>
+            </section>
+
+            <section id="promptsView" class="view">
+                <div class="prompt-layout">
+                    <div class="panel prompt-settings">
+                        <h2>Build a prompt</h2>
+                        <p class="panel-copy">Choose a character and select the details you want to include.</p>
+                        <label>
+                            Character
+                            <select id="promptCharacter"></select>
+                        </label>
+                        <label>
+                            Outfit
+                            <select id="promptOutfit"></select>
+                        </label>
+                        <label>
+                            Expression
+                            <select id="promptExpression"></select>
+                        </label>
+                        <label>
+                            Pose
+                            <select id="promptPose"></select>
+                        </label>
+                        <label>
+                            Background
+                            <select id="promptBackground"></select>
+                        </label>
+                        <label>
+                            Your imagination
+                            <textarea id="creativeDirection" rows="4" placeholder="Describe the art style, mood, colors, lighting, or anything else you imagine..."></textarea>
+                        </label>
+                        <div class="prompt-actions">
+                            <button class="secondary-button" id="generatePrompt" type="button">Refresh prompt</button>
+                            <button class="primary-button" id="generatePromptImage" type="button">Generate image</button>
+                        </div>
+                    </div>
+
+                    <div class="panel prompt-output">
+                        <div class="output-heading">
+                            <h2>Generated prompt</h2>
+                            <button class="icon-button" id="copyPrompt" type="button" title="Copy prompt" aria-label="Copy prompt">&#10697;</button>
+                        </div>
+                        <textarea id="promptResult" readonly aria-label="Generated prompt"></textarea>
+                        <p id="generationStatus" class="generation-status" role="status" aria-live="polite"></p>
+                        <div id="generatedPreview" class="portrait-preview" hidden>
+                            <img id="generatedImage" alt="Generated character portrait">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="characterDialog">
+        <form id="characterForm">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">Character details</p>
+                    <h2 id="dialogTitle">New character</h2>
+                </div>
+                <button class="icon-button" id="closeDialog" type="button" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="form-grid">
+                <label>Name<input id="name" name="name" type="text" required></label>
+                <label>Role / Class<input id="occupation" name="occupation" type="text" placeholder="e.g. Warlock / Devil Slayer"></label>
+                <label>
+                    Type
+                    <select id="category" name="category">
+                        <option value="character">Character</option>
+                        <option value="npc" selected>NPC</option>
+                    </select>
+                </label>
+                <label>Badge Tag<input id="badge" name="badge" type="text" maxlength="4" placeholder="e.g. NPC, LS"></label>
+                <label>Portrait URL<input id="portrait" name="portrait" type="url" placeholder="https://... or local path"></label>
+                <label>Height<input id="height" name="height" type="text" placeholder="e.g. 5 feet 8 inches"></label>
+                <label>Personality<input id="personality" name="personality" type="text"></label>
+                <label>Hair<input id="hair" name="hair" type="text"></label>
+                <label>Eyes<input id="eyes" name="eyes" type="text"></label>
+                <label class="full-width">Appearance<textarea id="appearance" name="appearance" rows="2"></textarea></label>
+                <label class="full-width">Outfits <span>Separate with commas</span><textarea id="outfits" name="outfits" rows="2"></textarea></label>
+                <label class="full-width">Expressions <span>Separate with commas</span><textarea id="expressions" name="expressions" rows="2"></textarea></label>
+                <label class="full-width">Poses <span>Separate with commas</span><textarea id="poses" name="poses" rows="2"></textarea></label>
+                <label class="full-width">Background ideas <span>Separate with commas</span><textarea id="backgrounds" name="backgrounds" rows="2"></textarea></label>
+                <label class="full-width checkbox-row">
+                    <input id="graveyard" name="graveyard" type="checkbox">
+                    Move to Graveyard
+                </label>
+            </div>
+
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancelDialog" type="button">Cancel</button>
+                <button class="primary-button" type="submit" id="saveCharacter">Save character</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="deleteDialog">
+        <div class="confirm-dialog">
+            <h2>Delete character?</h2>
+            <p id="deleteMessage">This character will be removed from your workspace.</p>
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancelDelete" type="button">Cancel</button>
+                <button class="danger-button" id="confirmDelete" type="button">Delete</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>

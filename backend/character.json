@@ -1,0 +1,40 @@
+[
+    {
+        "id": "ren",
+        "name": "Ren",
+        "height": "6 feet",
+        "personality": "Quiet, responsible and observant",
+        "occupation": "Personal Assistant",
+        "category": "character",
+        "badge": "RN",
+        "graveyard": false,
+        "hair": "Black hair",
+        "eyes": "Brown eyes",
+        "appearance": "Slim and well-kept",
+        "outfits": ["Assistant uniform"],
+        "expressions": ["Calm"],
+        "poses": ["Standing"],
+        "backgrounds": ["A quiet, sunlit office"],
+        "portrait": "assets/ren.svg",
+        "image_url": "assets/ren.svg"
+    },
+    {
+        "id": "hana",
+        "name": "Hana",
+        "height": "5 feet",
+        "personality": "Confident, curious and independent",
+        "occupation": "Business Owner",
+        "category": "npc",
+        "badge": "NPC",
+        "graveyard": false,
+        "hair": "Brown hair",
+        "eyes": "Green eyes",
+        "appearance": "Stylish and polished",
+        "outfits": ["Business suit"],
+        "expressions": ["Confident"],
+        "poses": ["Leaning forward"],
+        "backgrounds": ["A modern city office"],
+        "portrait": "assets/hana.svg",
+        "image_url": "assets/hana.svg"
+    }
+]
